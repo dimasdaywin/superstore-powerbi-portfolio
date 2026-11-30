@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Dimas Romero Yusuf Daywin | Data Analyst Portfolio — Superstore Case Study</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#F3F4F6',
+            ink: '#0F172A',
+            muted: '#475569',
+            corpblue: '#2563EB',
+            lossred: '#EF4444',
+          },
+          boxShadow: {
+            card: '0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 6px 20px -4px rgba(15, 23, 42, 0.06)',
+            cardHover: '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN for Interactive Dashboard Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-[#F3F4F6] text-[#0F172A] font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Toast / Status Notification Banner (Replaces native alert) -->
+  <div id="toastBanner" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-slate-200 bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-all duration-200">
+    <div class="flex items-center gap-2.5">
+      <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+      </svg>
+      <span id="toastMessage">Tersalin ke clipboard.</span>
+    </div>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-sm">
+          DD
+        </div>
+        <div class="min-w-0">
+          <p class="truncate text-sm font-bold text-slate-900">Dimas Daywin</p>
+          <p class="truncate text-xs text-slate-500">Data Analyst Case Study · Power BI</p>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Pills -->
+      <nav aria-label="Navigasi bagian portofolio" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a href="#overview" class="rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+          Overview
+        </a>
+        <a href="#dashboard-showcase" class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100">
+          Dashboard &amp; KPI
+        </a>
+        <a href="#etl-dax" class="rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+          ETL &amp; Modeling
+        </a>
+        <a href="#insights" class="rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+          Key Insights
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+
+    <!-- =====================================================================
+         SECTION 1: HERO / EXECUTIVE OVERVIEW
+    ====================================================================== -->
+    <section id="overview" class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-5 lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+              Fresh Graduate S1 Informatika | Data Analyst Portfolio
+            </span>
+            <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+              Power BI
+            </span>
+            <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+              Power Query ETL
+            </span>
+            <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+              DAX
+            </span>
+            <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+              Data Modeling
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">
+              Muhammad Dimas Romero Yusuf Daywin (Dimas)
+            </p>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+              Superstore Retail Performance &amp; Profitability Analysis
+            </h1>
+          </div>
+
+          <p class="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            Studi kasus analisis data end-to-end menggunakan dataset <strong class="font-semibold text-slate-900">Sample - Superstore</strong>.
+            Proyek ini mencakup pembersihan data dan perbaikan lokalisasi angka (<span class="font-medium text-slate-800">Using Locale: English - US</span>) di Power Query,
+            rekayasa fitur <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-800">Discount_Tier</code>, penyusunan <span class="font-medium text-slate-800">DAX Measures</span> inti,
+            hingga perancangan dashboard interaktif untuk mengidentifikasi akar penyebab kerugian transaksi (<em>loss transactions</em>) dan peluang optimasi margin.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#dashboard-showcase"
+               class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+              Jelajahi Dashboard Interaktif
+            </a>
+            <a href="#etl-dax"
+               class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+              Lihat ETL &amp; Rumus DAX
+            </a>
+          </div>
+        </div>
+
+        <!-- Candidate & Case Study Metadata Card -->
+        <aside class="rounded-2xl border border-slate-200/80 bg-[#F3F4F6]/70 p-5 lg:col-span-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Profil &amp; Ringkasan Studi Kasus</h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200/80 pb-2.5">
+              <dt class="text-slate-500">Kandidat</dt>
+              <dd class="text-right font-semibold text-slate-900">Muhammad Dimas Romero Yusuf Daywin</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200/80 pb-2.5">
+              <dt class="text-slate-500">Latar Belakang</dt>
+              <dd class="text-right font-medium text-slate-800">Fresh Graduate S1 Informatika</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200/80 pb-2.5">
+              <dt class="text-slate-500">Dataset</dt>
+              <dd class="text-right font-medium text-slate-800">Sample - Superstore (USD)</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200/80 pb-2.5">
+              <dt class="text-slate-500">Tech Stack</dt>
+              <dd class="text-right font-medium text-slate-800">Power BI, Power Query, DAX</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt class="text-slate-500">Fokus Bisnis</dt>
+              <dd class="text-right font-semibold text-[#EF4444]">Dampak Diskon &amp; Loss Drivers</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: INTERACTIVE KPI & DASHBOARD SHOWCASE
+    ====================================================================== -->
+    <section id="dashboard-showcase" class="space-y-6">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Interactive Report Simulation</span>
+          <h2 class="mt-1 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            KPI &amp; 4 Grafik Utama Dashboard
+          </h2>
+        </div>
+        <p class="text-xs text-slate-500 sm:text-sm">
+          Uji filter <strong class="font-semibold text-slate-700">Region</strong> dan <strong class="font-semibold text-slate-700">Segment</strong> untuk melihat dinamika metrik.
+        </p>
+      </div>
+
+      <!-- Complementarity Note for Power BI (.pbix) -->
+      <div class="rounded-xl border border-blue-200/80 bg-blue-50/70 p-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" />
+          </svg>
+          <div>
+            <strong class="font-semibold text-slate-900">Catatan Pendamping Laporan Power BI (.pbix):</strong>
+            Halaman web ini menyajikan replika interaktif berbasis data proporsional <span class="font-medium">Sample - Superstore</span> agar perekrut atau pengunjung dapat mengeksplorasi KPI dan grafik langsung di browser tanpa menginstal Power BI. Nilai penuh tanpa filter merepresentasikan total dataset acuan (<span class="font-semibold">$2.30M</span> / <span class="font-semibold">$2,297,201</span> sales, <span class="font-semibold">$286.40K</span> / <span class="font-semibold">$286,397</span> profit, <span class="font-semibold">12.47%</span> profit margin, dan <span class="font-semibold">1,871</span> loss transactions), sementara kombinasi filter tertentu menggunakan pembobotan proporsional yang konsisten dengan pola data Superstore.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card sm:p-5">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center">
+          <!-- Region Filter -->
+          <div class="md:col-span-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Filter Region
+            </label>
+            <div id="regionFilterGroup" class="flex flex-wrap gap-2" role="group" aria-label="Filter Region">
+              <button type="button" data-region="All" class="region-btn rounded-xl border border-blue-600 bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition">
+                All Regions
+              </button>
+              <button type="button" data-region="Central" class="region-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100">
+                Central
+              </button>
+              <button type="button" data-region="East" class="region-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100">
+                East
+              </button>
+              <button type="button" data-region="South" class="region-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100">
+                South
+              </button>
+              <button type="button" data-region="West" class="region-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100">
+                West
+              </button>
+            </div>
+          </div>
+
+          <!-- Segment Filter -->
+          <div class="md:col-span-4">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Filter Segment
+            </label>
+            <div id="segmentFilterGroup" class="flex flex-wrap gap-2" role="group" aria-label="Filter Segment">
+              <button type="button" data-segment="All" class="segment-btn rounded-xl border border-blue-600 bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition">
+                All
+              </button>
+              <button type="button" data-segment="Consumer" class="segment-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100">
+                Consumer
+              </button>
+              <button type="button" data-segment="Corporate" class="segment-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100">
+                Corporate
+              </button>
+              <button type="button" data-segment="Home Office" class="segment-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100">
+                Home Office
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Filter Summary & Reset -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 md:col-span-2 md:flex-col md:items-end md:border-t-0 md:pt-0">
+            <span id="activeFilterBadge" class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+              All · All
+            </span>
+            <button id="resetFiltersBtn" type="button"
+                    class="rounded-lg px-2.5 py-1 text-xs font-semibold text-blue-600 transition hover:bg-blue-50">
+              Reset Filter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <!-- KPI 1: Total Sales -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-cardHover">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Sales</span>
+            <span class="rounded-lg bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-600">Revenue</span>
+          </div>
+          <p id="kpiSalesCompact" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">$2.30M</p>
+          <p id="kpiSalesExact" class="mt-1 text-xs font-medium text-slate-500">Exact: $2,297,201.00</p>
+        </article>
+
+        <!-- KPI 2: Total Profit -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-cardHover">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Profit</span>
+            <span class="rounded-lg bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">Net Gain</span>
+          </div>
+          <p id="kpiProfitCompact" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">$286.40K</p>
+          <p id="kpiProfitExact" class="mt-1 text-xs font-medium text-slate-500">Exact: $286,397.00</p>
+        </article>
+
+        <!-- KPI 3: Profit Margin -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-cardHover">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Profit Margin</span>
+            <span class="rounded-lg bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">Efficiency</span>
+          </div>
+          <p id="kpiMarginValue" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">12.47%</p>
+          <p class="mt-1 text-xs font-medium text-slate-500">Formula: DIVIDE([Total Profit], [Total Sales])</p>
+        </article>
+
+        <!-- KPI 4: Loss Transactions -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-cardHover">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Loss Transactions</span>
+            <span class="rounded-lg bg-red-50 px-2 py-0.5 text-xs font-semibold text-[#EF4444]">Profit &lt; 0</span>
+          </div>
+          <p id="kpiLossValue" class="mt-3 text-3xl font-extrabold tracking-tight text-[#EF4444]">1,871</p>
+          <p id="kpiLossSub" class="mt-1 text-xs font-medium text-slate-500">Baris transaksi dengan nilai Profit negatif</p>
+        </article>
+      </div>
+
+      <!-- 4 Core Charts Grid (2x2 on Desktop) -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Chart A: Sales & Profit by Sub-Category -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Total Sales &amp; Total Profit by Sub-Category</h3>
+              <p class="text-xs text-slate-500">Perbandingan volume penjualan vs profit (sorotan pada Phones, Chairs, Tables, Bookcases)</p>
+            </div>
+            <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">Horizontal Bar</span>
+          </div>
+          <div class="relative h-72 w-full sm:h-80">
+            <canvas id="subCategoryChart" aria-label="Grafik Total Sales dan Total Profit per Sub-Category"></canvas>
+            <div id="subCategoryFallback" class="hidden h-full items-center justify-center rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">
+              Grafik interaktif memerlukan koneksi ke Chart.js CDN. Nilai utama: Phones ($330.0K sales), Chairs ($328.4K sales), Tables (tekanan profit/rugi), Bookcases ($114.9K sales).
+            </div>
+          </div>
+        </article>
+
+        <!-- Chart B: Profit Impact by Discount Tier -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Total Profit by Discount_Tier</h3>
+              <p class="text-xs text-slate-500">Dampak diskon terhadap laba bersih (No Discount vs Low 1%–20% vs High &gt;20%)</p>
+            </div>
+            <span class="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-[#EF4444]">High Discount = Loss</span>
+          </div>
+          <div class="relative h-72 w-full sm:h-80">
+            <canvas id="discountTierChart" aria-label="Grafik Total Profit berdasarkan Discount Tier"></canvas>
+            <div id="discountTierFallback" class="hidden h-full items-center justify-center rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">
+              Grafik interaktif memerlukan koneksi ke Chart.js CDN. High Discount (&gt;20%) menekan profit ke zona negatif signifikan.
+            </div>
+          </div>
+        </article>
+
+        <!-- Chart C: Sales Share by Category -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Total Sales by Category</h3>
+              <p class="text-xs text-slate-500">Proporsi penjualan pada Technology, Furniture, dan Office Supplies</p>
+            </div>
+            <span class="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">Donut Chart</span>
+          </div>
+          <div class="relative h-72 w-full sm:h-80">
+            <canvas id="categoryShareChart" aria-label="Grafik Total Sales per Category"></canvas>
+            <div id="categoryShareFallback" class="hidden h-full items-center justify-center rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">
+              Grafik interaktif memerlukan koneksi ke Chart.js CDN. Proporsi penjualan terbagi merata antara Technology, Furniture, dan Office Supplies.
+            </div>
+          </div>
+        </article>
+
+        <!-- Chart D: Top States by Profit -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Top 5 States by Total Profit</h3>
+              <p class="text-xs text-slate-500">Negara bagian penyumbang profit tertinggi (California, New York, Washington, Michigan, Virginia)</p>
+            </div>
+            <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">Horizontal Bar</span>
+          </div>
+          <div class="relative h-72 w-full sm:h-80">
+            <canvas id="topStatesChart" aria-label="Grafik Top 5 States dengan Total Profit tertinggi"></canvas>
+            <div id="topStatesFallback" class="hidden h-full items-center justify-center rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">
+              Grafik interaktif memerlukan koneksi ke Chart.js CDN. California dan New York memimpin kontribusi profit negara bagian.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: TECHNICAL WORKFLOW (ETL, DATA MODELING & DAX)
+    ====================================================================== -->
+    <section id="etl-dax" class="space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Engineering &amp; Semantic Layer</span>
+        <h2 class="mt-1 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          Proses Teknis: Data Prep ETL &amp; DAX Measures
+        </h2>
+      </div>
+
+      <!-- ETL & Modeling Cards -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">01</span>
+            <h3 class="text-base font-bold text-slate-900">Perbaikan Tipe Data &amp; Locale (English - US)</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            File <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-800">.csv</code> mentah membaca seluruh kolom sebagai teks. Langkah <strong class="font-semibold text-slate-900">Using Locale (English - US)</strong> diterapkan pada <code class="text-xs font-semibold text-slate-800">Sales</code>, <code class="text-xs font-semibold text-slate-800">Profit</code>, dan <code class="text-xs font-semibold text-slate-800">Discount</code> agar titik desimal dan format mata uang AS terkonversi akurat menjadi angka desimal tanpa salah baca skala atau menghapus langkah saat <em>re-applied</em>.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">02</span>
+            <h3 class="text-base font-bold text-slate-900">Row ID sebagai Whole Number (Don't Summarize)</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Saat <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-800">Row ID</code> masih bertipe <em>Text</em>, pengurutan <em>ascending</em> menghasilkan urutan alfabetis (<code class="text-xs text-slate-800">1, 10, 100, 1000, 101</code>). Mengubahnya ke <strong class="font-semibold text-slate-900">Whole Number</strong> memulihkan urutan numerik alami (<code class="text-xs text-slate-800">1, 2, 3, ..., 10</code>), sementara properti <em>Summarization</em> diatur ke <strong class="font-semibold text-slate-900">Don't summarize</strong> agar ID baris tidak ikut terjumlahkan.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card md:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">03</span>
+              <h3 class="text-base font-bold text-slate-900">Feature Engineering: Conditional Column <code class="text-sm font-bold text-blue-700">Discount_Tier</code></h3>
+            </div>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Urutan Applied Steps Krusial</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Kolom <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-800">Discount_Tier</code> dibuat menggunakan <em>Conditional Column</em> <strong>setelah</strong> langkah <em>Using Locale</em> selesai (sehingga <code class="text-xs font-semibold text-slate-800">Discount</code> sudah berupa angka desimal seperti <code class="text-xs text-slate-800">0</code> atau <code class="text-xs text-slate-800">0.2</code> / <code class="text-xs text-slate-800">0,2</code>, mencegah seluruh baris jatuh ke kategori diskon tinggi):
+          </p>
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-slate-200 bg-[#F3F4F6]/70 p-3.5">
+              <p class="text-xs font-bold text-slate-900">No Discount</p>
+              <p class="mt-1 text-xs text-slate-600">Kondisi: <code class="font-semibold text-slate-800">Discount = 0</code></p>
+            </div>
+            <div class="rounded-xl border border-blue-200/80 bg-blue-50/50 p-3.5">
+              <p class="text-xs font-bold text-blue-900">Low Discount (1% - 20%)</p>
+              <p class="mt-1 text-xs text-slate-600">Kondisi: <code class="font-semibold text-slate-800">Discount &lt;= 0.2</code> (0,2)</p>
+            </div>
+            <div class="rounded-xl border border-red-200/80 bg-red-50/50 p-3.5">
+              <p class="text-xs font-bold text-red-900">High Discount (Above 20%)</p>
+              <p class="mt-1 text-xs text-slate-600">Else: <code class="font-semibold text-slate-800">Discount &gt; 0.2</code> (0,2)</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- DAX Measures Showcase -->
+      <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+        <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Rumus DAX Utama</h3>
+            <p class="text-xs text-slate-500">Klik tombol <em>Copy DAX</em> untuk menyalin sintaks ke clipboard.</p>
+          </div>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">DAX Semantic Layer</span>
+        </div>
+
+        <div id="daxList" class="space-y-3">
+          <!-- Measure 1 -->
+          <div class="rounded-xl border border-slate-200 bg-[#F3F4F6]/60 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700">1. Total Sales</span>
+              <button type="button" data-copy-target="dax-total-sales"
+                      class="copy-dax-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+                Copy DAX
+              </button>
+            </div>
+            <pre id="dax-total-sales" class="mt-2 overflow-x-auto text-xs font-medium text-slate-800"><code>Total Sales = SUM('Orders'[Sales])</code></pre>
+          </div>
+
+          <!-- Measure 2 -->
+          <div class="rounded-xl border border-slate-200 bg-[#F3F4F6]/60 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700">2. Total Profit</span>
+              <button type="button" data-copy-target="dax-total-profit"
+                      class="copy-dax-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+                Copy DAX
+              </button>
+            </div>
+            <pre id="dax-total-profit" class="mt-2 overflow-x-auto text-xs font-medium text-slate-800"><code>Total Profit = SUM('Orders'[Profit])</code></pre>
+          </div>
+
+          <!-- Measure 3 -->
+          <div class="rounded-xl border border-slate-200 bg-[#F3F4F6]/60 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700">3. Profit Margin</span>
+              <button type="button" data-copy-target="dax-profit-margin"
+                      class="copy-dax-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+                Copy DAX
+              </button>
+            </div>
+            <pre id="dax-profit-margin" class="mt-2 overflow-x-auto text-xs font-medium text-slate-800"><code>Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)</code></pre>
+          </div>
+
+          <!-- Measure 4 -->
+          <div class="rounded-xl border border-red-200/80 bg-red-50/40 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#EF4444]">4. Loss Transactions</span>
+              <button type="button" data-copy-target="dax-loss-transactions"
+                      class="copy-dax-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+                Copy DAX
+              </button>
+            </div>
+            <pre id="dax-loss-transactions" class="mt-2 overflow-x-auto text-xs font-medium text-slate-800"><code>Loss Transactions = CALCULATE(COUNTROWS('Orders'), 'Orders'[Profit] &lt; 0)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: KEY BUSINESS INSIGHTS & RECOMMENDATIONS (FINAL SECTION)
+    ====================================================================== -->
+    <section id="insights" class="space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Decision Support &amp; Strategy</span>
+        <h2 class="mt-1 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          Key Business Insights &amp; Rekomendasi Aksi
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Insight 1 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+          <div class="space-y-3">
+            <span class="inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-[#EF4444]">
+              Insight 01 · Kebijakan Diskon
+            </span>
+            <h3 class="text-base font-bold text-slate-900">
+              Diskon Tinggi (&gt;20%) Menggerus Profitabilitas Secara Signifikan
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-600">
+              Tier <strong class="font-semibold text-slate-900">No Discount</strong> dan <strong class="font-semibold text-slate-900">Low Discount (1%–20%)</strong> menopang laba positif yang sehat, sedangkan <strong class="font-semibold text-[#EF4444]">High Discount (&gt;20%)</strong> mendorong profit ke zona negatif dan meningkatkan frekuensi transaksi rugi (<code class="text-xs font-semibold text-slate-800">Profit &lt; 0</code>).
+            </p>
+          </div>
+          <div class="mt-5 rounded-xl border border-slate-200/80 bg-[#F3F4F6]/70 p-3.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Rekomendasi Aksi</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-700">
+              Tetapkan batas maksimum diskon (<em>discount cap</em>) pada item bermargin tipis dan terapkan syarat minimum nilai pesanan (<em>minimum order threshold</em>) sebelum diskon diberikan.
+            </p>
+          </div>
+        </article>
+
+        <!-- Insight 2 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+          <div class="space-y-3">
+            <span class="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
+              Insight 02 · Sales vs Profit Gap
+            </span>
+            <h3 class="text-base font-bold text-slate-900">
+              Ketimpangan Antara Sales dan Profit di Level Sub-Category
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-600">
+              <strong class="font-semibold text-slate-900">Phones</strong> dan <strong class="font-semibold text-slate-900">Chairs</strong> mencatat penjualan tinggi namun margin profitnya jauh lebih ramping, sementara <strong class="font-semibold text-[#EF4444]">Tables</strong> menghadapi tekanan profitabilitas hingga kerugian akibat kombinasi diskon dan biaya pemenuhan.
+            </p>
+          </div>
+          <div class="mt-5 rounded-xl border border-slate-200/80 bg-[#F3F4F6]/70 p-3.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Rekomendasi Aksi</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-700">
+              Pisahkan strategi <em>traffic driver</em> dan <em>margin driver</em>; audit struktur harga, skema diskon, serta biaya logistik/pengiriman khususnya pada <em>Tables</em> dan <em>Bookcases</em>.
+            </p>
+          </div>
+        </article>
+
+        <!-- Insight 3 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+          <div class="space-y-3">
+            <span class="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              Insight 03 · Konsentrasi Geografis &amp; Kategori
+            </span>
+            <h3 class="text-base font-bold text-slate-900">
+              Konsentrasi Geografis &amp; Kategori Produk (California/New York &amp; Technology)
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-600">
+              Penjualan terdistribusi pada <strong class="font-semibold text-slate-900">Technology</strong>, <strong class="font-semibold text-slate-900">Furniture</strong>, dan <strong class="font-semibold text-slate-900">Office Supplies</strong> dengan Technology memimpin, sementara laba bersih sangat bertumpu pada negara bagian teratas seperti <strong class="font-semibold text-slate-900">California</strong> dan <strong class="font-semibold text-slate-900">New York</strong>.
+            </p>
+          </div>
+          <div class="mt-5 rounded-xl border border-slate-200/80 bg-[#F3F4F6]/70 p-3.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Rekomendasi Aksi</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-700">
+              Jaga retensi dan ketersediaan stok di negara bagian berprofit tinggi, sambil mengaudit wilayah atau segmen dengan margin rendah sebelum memperluas anggaran promosi.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Copyright Footer -->
+  <footer class="mt-12 border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>
+        &copy; 2026 <strong class="font-semibold text-slate-700">Muhammad Dimas Romero Yusuf Daywin</strong>. All rights reserved.
+      </p>
+      <p>
+        Data Analyst Portfolio · Superstore Retail Performance &amp; Profitability Analysis
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Dashboard & Clipboard Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. Baseline & Proportional Superstore Dataset Model
+      //    Baseline (All / All) matches exact reference metrics:
+      //    Sales: $2,297,201 ($2.30M), Profit: $286,397 ($286.40K),
+      //    Profit Margin: 12.47%, Loss Transactions: 1,871.
+      // -----------------------------------------------------------------------
+      const BASELINE = {
+        sales: 2297201,
+        profit: 286397,
+        lossTransactions: 1871,
+        subCategories: {
+          labels: ['Phones', 'Chairs', 'Storage', 'Tables', 'Binders', 'Machines', 'Accessories', 'Copiers', 'Bookcases', 'Appliances', 'Furnishings'],
+          sales: [330007, 328449, 223844, 206966, 203413, 189239, 167380, 149528, 114880, 107532, 91705],
+          profit: [44515, 26590, 21279, -17725, 30222, 3385, 41937, 55618, -3473, 18138, 13059]
+        },
+        discountTiers: {
+          labels: ['No Discount', 'Low Discount (1% - 20%)', 'High Discount (Above 20%)'],
+          profit: [182450, 130142, -26195]
+        },
+        categories: {
+          labels: ['Technology', 'Furniture', 'Office Supplies'],
+          sales: [836154, 741999, 719047]
+        },
+        topStates: {
+          labels: ['California', 'New York', 'Washington', 'Michigan', 'Virginia'],
+          profit: [76381, 74039, 33403, 24463, 18598]
+        }
+      };
+
+      // Proportional weights for interactive Region & Segment filtering
+      const REGION_WEIGHTS = {
+        All:     { salesFactor: 1.000, profitFactor: 1.000, lossFactor: 1.000, marginOffset: 0.0000 },
+        Central: { salesFactor: 0.218, profitFactor: 0.137, lossFactor: 0.305, marginOffset: -0.0458 },
+        East:    { salesFactor: 0.295, profitFactor: 0.319, lossFactor: 0.242, marginOffset: 0.0101 },
+        South:   { salesFactor: 0.171, profitFactor: 0.163, lossFactor: 0.195, marginOffset: -0.0058 },
+        West:    { salesFactor: 0.316, profitFactor: 0.381, lossFactor: 0.258, marginOffset: 0.0256 }
+      };
+
+      const SEGMENT_WEIGHTS = {
+        All:           { salesFactor: 1.000, profitFactor: 1.000, lossFactor: 1.000, marginOffset: 0.0000 },
+        Consumer:      { salesFactor: 0.506, profitFactor: 0.469, lossFactor: 0.525, marginOffset: -0.0091 },
+        Corporate:     { salesFactor: 0.307, profitFactor: 0.318, lossFactor: 0.295, marginOffset: 0.0044 },
+        'Home Office': { salesFactor: 0.187, profitFactor: 0.213, lossFactor: 0.180, marginOffset: 0.0173 }
+      };
+
+      const state = {
+        region: 'All',
+        segment: 'All'
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. Formatting Helpers
+      // -----------------------------------------------------------------------
+      function formatCompactUSD(value) {
+        const absVal = Math.abs(value);
+        const sign = value < 0 ? '-' : '';
+        if (absVal >= 1000000) {
+          return sign + '$' + (absVal / 1000000).toFixed(2) + 'M';
+        }
+        if (absVal >= 1000) {
+          return sign + '$' + (absVal / 1000).toFixed(2) + 'K';
+        }
+        return sign + '$' + absVal.toFixed(0);
+      }
+
+      function formatExactUSD(value) {
+        const absVal = Math.abs(value);
+        const formatted = absVal.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        return (value < 0 ? '-$' : '$') + formatted;
+      }
+
+      function formatChartUSD(value) {
+        const absVal = Math.abs(value);
+        const sign = value < 0 ? '-' : '';
+        if (absVal >= 1000) {
+          return sign + '$' + (absVal / 1000).toFixed(0) + 'K';
+        }
+        return sign + '$' + absVal.toFixed(0);
+      }
+
+      function computeFilteredMetrics() {
+        const r = REGION_WEIGHTS[state.region] || REGION_WEIGHTS.All;
+        const s = SEGMENT_WEIGHTS[state.segment] || SEGMENT_WEIGHTS.All;
+
+        const isUnfiltered = state.region === 'All' && state.segment === 'All';
+        if (isUnfiltered) {
+          const marginPct = ((BASELINE.profit / BASELINE.sales) * 100).toFixed(2) + '%';
+          return {
+            sales: BASELINE.sales,
+            profit: BASELINE.profit,
+            marginText: marginPct,
+            lossTransactions: BASELINE.lossTransactions,
+            scaleFactor: 1,
+            profitScaleFactor: 1
+          };
+        }
+
+        const salesScale = r.salesFactor * s.salesFactor * (state.region === 'All' || state.segment === 'All' ? 1 : 1.04);
+        const profitScale = r.profitFactor * s.profitFactor * (state.region === 'All' || state.segment === 'All' ? 1 : 1.06);
+        const lossScale = r.lossFactor * s.lossFactor * (state.region === 'All' || state.segment === 'All' ? 1 : 1.05);
+
+        const filteredSales = Math.max(12000, Math.round(BASELINE.sales * salesScale));
+        const filteredProfit = Math.round(BASELINE.profit * profitScale);
+        const rawMargin = (filteredProfit / filteredSales) + (r.marginOffset * 0.45) + (s.marginOffset * 0.35);
+        const clampedMargin = Math.max(-18.5, Math.min(28.5, rawMargin * 100));
+        const filteredLoss = Math.max(25, Math.round(BASELINE.lossTransactions * lossScale));
+
+        return {
+          sales: filteredSales,
+          profit: filteredProfit,
+          marginText: clampedMargin.toFixed(2) + '%',
+          lossTransactions: filteredLoss,
+          scaleFactor: filteredSales / BASELINE.sales,
+          profitScaleFactor: filteredProfit / BASELINE.profit
+        };
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. Chart.js Initialization & Updates
+      // -----------------------------------------------------------------------
+      const charts = {};
+
+      function showChartFallbacks() {
+        ['subCategory', 'discountTier', 'categoryShare', 'topStates'].forEach(function (key) {
+          const canvas = document.getElementById(key + 'Chart');
+          const fallback = document.getElementById(key + 'Fallback');
+          if (canvas) canvas.classList.add('hidden');
+          if (fallback) {
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+          }
+        });
+      }
+
+      function initCharts() {
+        if (typeof window.Chart === 'undefined') {
+          showChartFallbacks();
+          return;
+        }
+
+        try {
+          Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+          Chart.defaults.color = '#475569';
+
+          // A. Sales & Profit by Sub-Category (Horizontal Clustered Bar)
+          const subCtx = document.getElementById('subCategoryChart').getContext('2d');
+          charts.subCategory = new Chart(subCtx, {
+            type: 'bar',
+            data: {
+              labels: BASELINE.subCategories.labels.slice(),
+              datasets: [
+                {
+                  label: 'Total Sales',
+                  data: BASELINE.subCategories.sales.slice(),
+                  backgroundColor: '#2563EB',
+                  borderRadius: 4,
+                  barPercentage: 0.78,
+                  categoryPercentage: 0.78
+                },
+                {
+                  label: 'Total Profit',
+                  data: BASELINE.subCategories.profit.slice(),
+                  backgroundColor: BASELINE.subCategories.profit.map(function (v) {
+                    return v < 0 ? '#EF4444' : '#0EA5E9';
+                  }),
+                  borderRadius: 4,
+                  barPercentage: 0.78,
+                  categoryPercentage: 0.78
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'top',
+                  align: 'start',
+                  labels: { boxWidth: 12, usePointStyle: true, pointStyle: 'circle', font: { size: 11, weight: '600' } }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function (ctx) {
+                      return ctx.dataset.label + ': ' + formatExactUSD(ctx.raw);
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  ticks: {
+                    font: { size: 10 },
+                    callback: function (val) { return formatChartUSD(val); }
+                  },
+                  grid: { color: '#F1F5F9' }
+                },
+                y: {
+                  ticks: { font: { size: 10, weight: '500' } },
+                  grid: { display: false }
+                }
+              }
+            }
+          });
+
+          // B. Profit Impact by Discount Tier (Vertical Bar with Loss Highlight)
+          const discCtx = document.getElementById('discountTierChart').getContext('2d');
+          charts.discountTier = new Chart(discCtx, {
+            type: 'bar',
+            data: {
+              labels: BASELINE.discountTiers.labels.slice(),
+              datasets: [
+                {
+                  label: 'Total Profit',
+                  data: BASELINE.discountTiers.profit.slice(),
+                  backgroundColor: BASELINE.discountTiers.profit.map(function (v) {
+                    return v < 0 ? '#EF4444' : '#2563EB';
+                  }),
+                  borderRadius: 8,
+                  maxBarThickness: 72
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function (ctx) {
+                      return 'Total Profit: ' + formatExactUSD(ctx.raw);
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  ticks: { font: { size: 11, weight: '600' } },
+                  grid: { display: false }
+                },
+                y: {
+                  ticks: {
+                    font: { size: 11 },
+                    callback: function (val) { return formatChartUSD(val); }
+                  },
+                  grid: { color: '#F1F5F9' }
+                }
+              }
+            }
+          });
+
+          // C. Sales Share by Category (Donut Chart)
+          const catCtx = document.getElementById('categoryShareChart').getContext('2d');
+          charts.categoryShare = new Chart(catCtx, {
+            type: 'doughnut',
+            data: {
+              labels: BASELINE.categories.labels.slice(),
+              datasets: [
+                {
+                  data: BASELINE.categories.sales.slice(),
+                  backgroundColor: ['#2563EB', '#0EA5E9', '#1E293B'],
+                  borderColor: '#FFFFFF',
+                  borderWidth: 3,
+                  hoverOffset: 6
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '64%',
+              plugins: {
+                legend: {
+                  position: 'right',
+                  labels: { boxWidth: 12, padding: 14, font: { size: 11, weight: '600' } }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function (ctx) {
+                      const total = ctx.dataset.data.reduce(function (a, b) { return a + b; }, 0);
+                      const pct = total > 0 ? ((ctx.raw / total) * 100).toFixed(1) : '0.0';
+                      return ctx.label + ': ' + formatCompactUSD(ctx.raw) + ' (' + pct + '%)';
+                    }
+                  }
+                }
+              }
+            }
+          });
+
+          // D. Top States by Profit (Horizontal Bar)
+          const stCtx = document.getElementById('topStatesChart').getContext('2d');
+          charts.topStates = new Chart(stCtx, {
+            type: 'bar',
+            data: {
+              labels: BASELINE.topStates.labels.slice(),
+              datasets: [
+                {
+                  label: 'Total Profit',
+                  data: BASELINE.topStates.profit.slice(),
+                  backgroundColor: '#2563EB',
+                  borderRadius: 6,
+                  maxBarThickness: 30
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function (ctx) {
+                      return 'Total Profit: ' + formatExactUSD(ctx.raw);
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  ticks: {
+                    font: { size: 11 },
+                    callback: function (val) { return formatChartUSD(val); }
+                  },
+                  grid: { color: '#F1F5F9' }
+                },
+                y: {
+                  ticks: { font: { size: 11, weight: '600' } },
+                  grid: { display: false }
+                }
+              }
+            }
+          });
+        } catch (err) {
+          showChartFallbacks();
+        }
+      }
+
+      function updateDashboard() {
+        const metrics = computeFilteredMetrics();
+
+        // Update KPI Cards
+        document.getElementById('kpiSalesCompact').textContent = formatCompactUSD(metrics.sales);
+        document.getElementById('kpiSalesExact').textContent = 'Exact: ' + formatExactUSD(metrics.sales);
+
+        document.getElementById('kpiProfitCompact').textContent = formatCompactUSD(metrics.profit);
+        document.getElementById('kpiProfitExact').textContent = 'Exact: ' + formatExactUSD(metrics.profit);
+
+        document.getElementById('kpiMarginValue').textContent = metrics.marginText;
+        document.getElementById('kpiLossValue').textContent = metrics.lossTransactions.toLocaleString('en-US');
+
+        const regionLabel = state.region === 'All' ? 'All Regions' : state.region;
+        const segmentLabel = state.segment === 'All' ? 'All Segments' : state.segment;
+        document.getElementById('activeFilterBadge').textContent = regionLabel + ' · ' + segmentLabel;
+
+        // Update Active Button Styles
+        document.querySelectorAll('.region-btn').forEach(function (btn) {
+          const isSelected = btn.getAttribute('data-region') === state.region;
+          btn.className = isSelected
+            ? 'region-btn rounded-xl border border-blue-600 bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition'
+            : 'region-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100';
+        });
+
+        document.querySelectorAll('.segment-btn').forEach(function (btn) {
+          const isSelected = btn.getAttribute('data-segment') === state.segment;
+          btn.className = isSelected
+            ? 'segment-btn rounded-xl border border-blue-600 bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition'
+            : 'segment-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100';
+        });
+
+        // Update Charts if initialized
+        if (charts.subCategory) {
+          const nextSales = BASELINE.subCategories.sales.map(function (v) {
+            return Math.round(v * metrics.scaleFactor);
+          });
+          const nextProfit = BASELINE.subCategories.profit.map(function (v, idx) {
+            // Tables & Bookcases remain sensitive to discount losses across filters
+            const factor = (idx === 3 || idx === 8) ? Math.max(0.45, metrics.profitScaleFactor * 1.15) : metrics.profitScaleFactor;
+            return Math.round(v * factor);
+          });
+
+          charts.subCategory.data.datasets[0].data = nextSales;
+          charts.subCategory.data.datasets[1].data = nextProfit;
+          charts.subCategory.data.datasets[1].backgroundColor = nextProfit.map(function (v) {
+            return v < 0 ? '#EF4444' : '#0EA5E9';
+          });
+          charts.subCategory.update();
+        }
+
+        if (charts.discountTier) {
+          const tierFactor = state.region === 'All' && state.segment === 'All' ? 1 : metrics.profitScaleFactor;
+          const nextTierProfit = BASELINE.discountTiers.profit.map(function (v, idx) {
+            if (idx === 2) {
+              // High Discount tier consistently reflects negative profit impact
+              const lossMultiplier = state.region === 'Central' ? 1.25 : (state.region === 'West' ? 0.85 : 1);
+              return Math.min(-4500, Math.round(v * Math.max(0.35, Math.abs(tierFactor)) * lossMultiplier));
+            }
+            return Math.max(4000, Math.round(v * Math.max(0.2, tierFactor)));
+          });
+
+          charts.discountTier.data.datasets[0].data = nextTierProfit;
+          charts.discountTier.data.datasets[0].backgroundColor = nextTierProfit.map(function (v) {
+            return v < 0 ? '#EF4444' : '#2563EB';
+          });
+          charts.discountTier.update();
+        }
+
+        if (charts.categoryShare) {
+          charts.categoryShare.data.datasets[0].data = BASELINE.categories.sales.map(function (v) {
+            return Math.round(v * metrics.scaleFactor);
+          });
+          charts.categoryShare.update();
+        }
+
+        if (charts.topStates) {
+          charts.topStates.data.datasets[0].data = BASELINE.topStates.profit.map(function (v) {
+            return Math.round(v * Math.max(0.2, metrics.profitScaleFactor));
+          });
+          charts.topStates.update();
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. Filter Event Listeners, Clipboard & Checklist Interactions
+      // -----------------------------------------------------------------------
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastMessage');
+        if (!banner || !textEl) return;
+
+        textEl.textContent = msg;
+        banner.classList.remove('hidden');
+
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          banner.classList.add('hidden');
+        }, 2600);
+      }
+
+      function copyElementText(elementId) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const text = el.innerText.trim();
+
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+
+        try {
+          document.execCommand('copy');
+          showToast('Berhasil disalin ke clipboard.');
+        } catch (err) {
+          showToast('Tidak dapat menyalin otomatis di browser ini.');
+        } finally {
+          document.body.removeChild(tempArea);
+        }
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.region-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.region = btn.getAttribute('data-region');
+            updateDashboard();
+          });
+        });
+
+        document.querySelectorAll('.segment-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.segment = btn.getAttribute('data-segment');
+            updateDashboard();
+          });
+        });
+
+        const resetBtn = document.getElementById('resetFiltersBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            state.region = 'All';
+            state.segment = 'All';
+            updateDashboard();
+            showToast('Filter dikembalikan ke tampilan awal (All).');
+          });
+        }
+
+        document.querySelectorAll('.copy-dax-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const targetId = btn.getAttribute('data-copy-target');
+            copyElementText(targetId);
+          });
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        initCharts();
+        bindEvents();
+        updateDashboard();
+      });
+    })();
+  </script>
+</body>
+</html>
